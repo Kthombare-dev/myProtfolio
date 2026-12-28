@@ -1,8 +1,10 @@
 import Image from "next/image";
 import { CopyEmailButton } from "@/components/interactive/CopyEmailButton";
+import { PostcardComposer } from "@/components/interactive/PostcardComposer";
 import { ExternalLink } from "@/components/ui/ExternalLink";
 import { InView } from "@/components/ui/InView";
 import { profile } from "@/content/profile";
+import { canSendEmail } from "@/lib/send-email";
 
 export function Contact() {
   return (
@@ -10,17 +12,20 @@ export function Contact() {
       <InView className="postcard">
         <div className="postcard-message">
           <h2 id="contact-title">Let’s talk.</h2>
-          <p>Hiring, or building something? Tell me what it needs to do.</p>
+          <p>Hiring, building something, or just curious? I’d love to hear from you.</p>
+          <address className="postcard-links">
+            <a className="email" href={`mailto:${profile.email}`}>
+              {profile.email}
+            </a>
+            <CopyEmailButton email={profile.email} />
+            <div>
+              <ExternalLink href={profile.links.github}>GitHub</ExternalLink>
+              <ExternalLink href={profile.links.linkedin}>LinkedIn</ExternalLink>
+              <ExternalLink href={profile.resume}>Resume</ExternalLink>
+            </div>
+          </address>
         </div>
-        <address className="postcard-links">
-          <a className="email" href={`mailto:${profile.email}`}>
-            {profile.email}
-          </a>
-          <CopyEmailButton email={profile.email} />
-          <ExternalLink href={profile.links.github}>GitHub</ExternalLink>
-          <ExternalLink href={profile.links.linkedin}>LinkedIn</ExternalLink>
-          <ExternalLink href={profile.resume}>Resume</ExternalLink>
-        </address>
+        <PostcardComposer email={profile.email} canSend={canSendEmail()} />
         <div className="stamp">
           <div>
             <Image

@@ -57,6 +57,11 @@ a:focus-visible {
   border-radius: 3px;
 }
 
+/* Section links move focus to a whole section, which needs no box drawn around it. */
+[tabindex="-1"]:focus {
+  outline: 0;
+}
+
 h2 {
   font-weight: 600;
   letter-spacing: -0.03em;

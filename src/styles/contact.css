@@ -19,7 +19,6 @@
 .postcard-message {
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
   gap: 30px;
   padding-right: 4vw;
   border-right: 2px solid var(--sage-deep);
@@ -41,21 +40,24 @@
 
 .postcard-links {
   font-style: normal;
-  padding-left: 4vw;
   display: flex;
   flex-direction: column;
-  justify-content: flex-end;
-  padding-top: clamp(120px, 12vw, 176px);
+}
+
+.postcard-links > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 26px;
+  margin-top: 8px;
 }
 
 .postcard-links a {
-  display: block;
   border-bottom: 2px solid var(--line);
   font-weight: 600;
   transition:
     border-color 0.2s,
     color 0.2s;
-  padding: 12px 0;
+  padding: 10px 0;
 }
 
 .postcard-links a:hover {
@@ -140,6 +142,310 @@
   outline-offset: 3px;
 }
 
+/* The note. Starts below the stamp and grows downwards, so nothing above it moves. */
+.composer {
+  min-width: 0;
+  padding: clamp(128px, 12vw, 176px) 0 0 4vw;
+}
+
+.invitation {
+  margin-bottom: 14px;
+  font-size: clamp(34px, 3vw, 44px);
+  line-height: 1;
+}
+
+.intents {
+  min-width: 0;
+  border: 0;
+}
+
+.intents legend {
+  margin-bottom: 14px;
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.intents > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 8px;
+  filter: drop-shadow(0 1px 1px #14233f38);
+}
+
+/* Paper labels: cut corners and a punched hole. */
+.intent {
+  position: relative;
+  padding: 10px 14px 12px 26px;
+  background: radial-gradient(circle at 13px 50%, var(--sage-deep) 3.5px, #fff 4px);
+  clip-path: polygon(9px 0, 100% 0, 100% 100%, 9px 100%, 0 calc(100% - 9px), 0 9px);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.4;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+.intent:has(:checked) {
+  color: var(--terracotta);
+}
+
+/* Touch screens would keep the hover colour after a tap. */
+@media (hover: hover) {
+  .intent:hover {
+    color: var(--terracotta);
+  }
+}
+
+.intent input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: inherit;
+}
+
+/* Inside the label, because its cut corners would clip an outline around it. */
+.intent:has(:focus-visible) {
+  box-shadow: inset 0 0 0 3px var(--terracotta);
+}
+
+.intent span {
+  position: relative;
+  display: block;
+}
+
+.intent svg {
+  position: absolute;
+  left: 0;
+  bottom: -7px;
+  width: 100%;
+  height: 8px;
+  overflow: visible;
+  fill: none;
+  stroke: var(--terracotta);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  visibility: hidden;
+}
+
+.intent svg path {
+  vector-effect: non-scaling-stroke;
+}
+
+.intent :checked + span svg {
+  visibility: visible;
+  stroke-dasharray: none;
+}
+
+.note {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px 20px;
+  margin-top: 24px;
+}
+
+.note > .wide,
+.send-row,
+.send-status,
+.sent {
+  grid-column: 1 / -1;
+}
+
+.field label {
+  display: block;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.note small {
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--navy-soft);
+}
+
+.field input,
+.field textarea {
+  display: block;
+  width: 100%;
+  border: 0;
+  border-bottom: 2px solid #7c8aa0;
+  border-radius: 0;
+  background: none;
+  font:
+    400 17px/1.5 var(--font-sans),
+    sans-serif;
+  color: var(--navy);
+  transition: border-color 0.2s;
+}
+
+.field input {
+  height: 44px;
+}
+
+.field textarea {
+  min-height: 124px;
+  margin-top: 4px;
+  padding: 0;
+  line-height: 30px;
+  resize: vertical;
+  /* Ruled lines that scroll with the text. */
+  background: linear-gradient(transparent 28px, #d3dfd9 28px, #d3dfd9 29px, transparent 29px) 0 0 /
+    100% 30px local;
+}
+
+.field ::placeholder {
+  color: #66758d;
+  opacity: 1;
+}
+
+.field :is(input, textarea):focus {
+  outline: 0;
+  border-color: var(--terracotta);
+  box-shadow: 0 1px 0 var(--terracotta);
+}
+
+/* Browsers paint autofilled fields blue, and only an inset shadow can cover it. */
+.field input:autofill {
+  box-shadow: inset 0 0 0 100px #fbfbf8;
+  -webkit-text-fill-color: var(--navy);
+}
+
+.field [aria-invalid] {
+  border-color: var(--terracotta);
+}
+
+.field-error {
+  margin-top: 4px;
+  font-size: 15px;
+  color: #b13413;
+}
+
+.for-bots {
+  position: absolute;
+  left: -9999px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.send-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 18px;
+}
+
+.send-row .button {
+  border: 0;
+  padding: 13px 24px;
+  font:
+    600 17px/1.4 var(--font-sans),
+    sans-serif;
+  cursor: pointer;
+}
+
+.send-row .button[aria-disabled="true"] {
+  background: var(--navy-soft);
+  transform: none;
+  cursor: progress;
+}
+
+.send-row .button[aria-disabled="true"]::before {
+  content: "";
+  display: inline-block;
+  width: 13px;
+  height: 13px;
+  margin-right: 10px;
+  border: 2px solid #ffffff66;
+  border-top-color: #fff;
+  border-radius: 50%;
+}
+
+.text-button {
+  min-height: 44px;
+  border: 0;
+  background: none;
+  font:
+    600 16px/1.4 var(--font-sans),
+    sans-serif;
+  color: var(--navy);
+  text-decoration: underline var(--terracotta) 2px;
+  text-underline-offset: 5px;
+  cursor: pointer;
+}
+
+.composer button:focus-visible {
+  outline: 3px solid var(--terracotta);
+  outline-offset: 3px;
+}
+
+.sent p,
+.send-status {
+  font-size: 16px;
+  text-wrap: pretty;
+}
+
+.sent p:focus {
+  outline: 0;
+}
+
+.sent b {
+  display: block;
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.send-status:empty {
+  display: none;
+}
+
+.send-status a {
+  font-weight: 600;
+  border-bottom: 2px solid var(--terracotta);
+}
+
+.ink-stamp {
+  position: absolute;
+  right: 0;
+  top: 52px;
+  width: 124px;
+  rotate: -12deg;
+  opacity: 0.85;
+  mix-blend-mode: multiply;
+  fill: none;
+  stroke: var(--terracotta);
+  stroke-width: 3;
+  pointer-events: none;
+}
+
+.ink-stamp text {
+  font:
+    700 19px var(--font-stamp),
+    monospace;
+  fill: var(--terracotta);
+  stroke: none;
+  text-anchor: middle;
+}
+
+.ink-stamp .ink-date {
+  font-size: 13px;
+}
+
+/* Choosing a reason needs JavaScript. The email address and links do not. */
+@media (scripting: none) {
+  .composer {
+    display: none;
+  }
+}
+
 @media (max-width: 820px) {
   .postcard {
     grid-template-columns: 1fr;
@@ -151,12 +457,57 @@
     border: 0;
   }
 
-  .postcard-links {
+  .composer {
     padding: 0;
   }
 }
 
+@media (max-width: 480px) {
+  .note {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
 @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .intent :checked + span svg {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 0;
+    transition: stroke-dashoffset 0.35s ease-out;
+  }
+
+  .note > .field:not(:first-child) {
+    animation: unfold 0.3s ease-out;
+  }
+
+  .ink-stamp {
+    animation: ink 0.3s cubic-bezier(0.3, 1.4, 0.6, 1);
+  }
+
+  .send-row .button[aria-disabled="true"]::before {
+    animation: spin 0.8s linear infinite;
+  }
+
+  @keyframes unfold {
+    from {
+      opacity: 0;
+      transform: translateY(-8px);
+    }
+  }
+
+  @keyframes ink {
+    from {
+      opacity: 0;
+      scale: 1.6;
+      rotate: 4deg;
+    }
+  }
+
+  @keyframes spin {
+    to {
+      rotate: 1turn;
+    }
+  }
+
   .postcard h2 {
     clip-path: inset(-20% 100% -20% -5%);
   }

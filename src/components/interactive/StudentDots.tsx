@@ -22,6 +22,7 @@ type Dot = {
 
 /** Finds `count` evenly spaced points inside the drawn number. */
 function pointsInside(text: string, count: number, width: number, height: number, font: string) {
+  if (width === 0 || height === 0) return { points: [], spacing: 0 };
   const canvas = document.createElement("canvas");
   canvas.width = width;
   canvas.height = height;

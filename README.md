@@ -2,7 +2,7 @@
 
 The source of [www.ketanthombare.in](https://www.ketanthombare.in), a one-page portfolio designed like an engineer's notebook.
 
-Every page is prerendered to static HTML. There is no database, API or login. React runs only where something is interactive: the menu, the skills keyboard, the project cards, the lanyard, the dots and the copy button.
+Every page is prerendered to static HTML. There is no database or login. The only server code is `/api/postcard`, which emails the contact postcard once a provider is configured. React runs only where something is interactive: the postcard, the menu, the skills keyboard, the project cards, the lanyard, the dots and the copy button.
 
 **Stack:** Next.js 16 (App Router), React 19, TypeScript in strict mode, plain CSS. There are no other runtime dependencies.
 
@@ -23,7 +23,7 @@ npm run dev        # http://localhost:3000
 | `npm run lint`      | ESLint                               |
 | `npm run typecheck` | Route types, then the TypeScript check |
 
-No environment variables are needed.
+No environment variables are needed. Two optional ones turn on real sending for the contact postcard, described below.
 
 ## Where things are
 
@@ -64,6 +64,19 @@ Sections have real addresses (`/work`), never `#work`. Each address serves the h
 - Site address: `SITE_URL` in `src/lib/site.ts`
 - Structured data: `src/lib/structured-data.ts`
 - Crawler rules: `src/app/robots.ts`. Search, user-requested and training crawlers are listed separately. All are allowed; the file explains how to opt out of training.
+
+## The contact postcard
+
+Without configuration, the button says **Open email draft** and opens the visitor's own email app. With both variables below it says **Send postcard** and delivers through [Resend](https://resend.com). The choice is made at build time, so redeploy after changing them.
+
+| Variable             | Value                                                                    |
+| -------------------- | ------------------------------------------------------------------------ |
+| `RESEND_API_KEY`     | A key with sending access only                                           |
+| `CONTACT_EMAIL_FROM` | An address on a domain verified in Resend, `Portfolio <hello@example.com>` |
+
+Set them in the Vercel project settings, or in `.env.local` for local testing. Never prefix them with `NEXT_PUBLIC_`. Messages go to the email address in `src/content/profile.ts`.
+
+**Before turning it on**, add the rate limit in Vercel: Firewall → Configure → New Rule → if Request Path equals `/api/postcard`, then Rate Limit, fixed window, 10 minutes, 5 requests, counted by IP. The counter in `src/lib/rate-limit.ts` is per server instance, so it is only a second layer.
 
 ## Deploy
 
