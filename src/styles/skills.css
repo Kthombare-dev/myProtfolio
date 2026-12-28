@@ -154,7 +154,7 @@
     grid-column: 1/-1;
   }
 
-  .keyboard .keys-6 {
+  .keyboard .keys-6:not(.keys-right) {
     grid-column: 1/-1;
     grid-template-columns: var(--label-width) repeat(6, minmax(0, 1fr));
   }
@@ -164,17 +164,17 @@
   }
 
   .keyboard .keys-4,
-  .keyboard .keys-5 {
+  .keyboard .keys-right {
     display: flex;
   }
 
   .keyboard .keys-4 .key-group,
-  .keyboard .keys-5 .key-group {
+  .keyboard .keys-right .key-group {
     flex: 0 0 var(--label-width);
   }
 
   .keyboard .keys-4 > li:not(.key-group),
-  .keyboard .keys-5 > li:not(.key-group) {
+  .keyboard .keys-right > li:not(.key-group) {
     flex: 1 1 auto;
   }
 
@@ -192,7 +192,7 @@
     background: #dbe6e0;
   }
 
-  .keyboard .keys-5.keys-right::before {
+  .keyboard .keys-6.keys-right::before {
     top: 0;
     bottom: 7px;
   }
@@ -268,10 +268,6 @@
   .keyboard .key span {
     font-size: 12.5px;
   }
-
-  .keyboard .keys-5 > li:nth-child(n + 5) {
-    grid-column: span 6;
-  }
 }
 
 @media (max-width: 599px) {
@@ -307,14 +303,19 @@
 }
 
 @media (min-width: 1241px) and (max-width: 1500px) {
+  /* Six keys on the right need more room than the four on the left. */
+  .keyboard {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+  }
+
   .keyboard ul {
     --label-width: 98px;
   }
 
   .keyboard .key span {
-    gap: 7px;
-    padding-right: 5px;
-    padding-left: 5px;
+    gap: 5px;
+    padding-right: 4px;
+    padding-left: 4px;
   }
 
   .keyboard .key img {

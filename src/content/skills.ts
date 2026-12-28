@@ -197,6 +197,12 @@ export const skillGroups: SkillGroup[] = [
     fullLabel: "Infrastructure and tools",
     skills: [
       {
+        name: "Azure",
+        icon: "azure",
+        shortcut: "a",
+        evidence: "Part of my cloud toolkit, alongside AWS and DigitalOcean.",
+      },
+      {
         name: "AWS",
         icon: "aws",
         shortcut: "a",
