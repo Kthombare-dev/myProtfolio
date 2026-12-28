@@ -1,0 +1,345 @@
+.key {
+  position: relative;
+  padding: 0 0 var(--key-depth);
+  user-select: none;
+}
+
+.key span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  transition: transform 0.09s;
+  line-height: 1.1;
+}
+
+.key img {
+  object-fit: contain;
+  filter: none;
+}
+
+.key:hover span {
+  transform: translateY(5px);
+}
+
+.skills > h2 {
+  margin-bottom: clamp(24px, 2.6vw, 40px);
+}
+
+.keyboard {
+  display: grid;
+  box-shadow: var(--shadow-lift);
+  background: var(--grain), var(--paper);
+  border-radius: 16px;
+  padding: clamp(14px, 1.7vw, 28px);
+  gap: 10px 0;
+}
+
+.keyboard .key {
+  flex: 1;
+  --key-depth: 3px;
+  height: clamp(50px, 3.9vw, 64px);
+  border-radius: 9px;
+  background: #c9d8d0;
+  box-shadow: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.keyboard ul {
+  gap: 8px;
+  align-items: stretch;
+  display: grid;
+  grid-template-columns: var(--label-width) repeat(7, minmax(0, 1fr));
+}
+
+.keyboard ul > li:not(.key-group) {
+  display: flex;
+  flex: none;
+  min-width: 0;
+}
+
+.keyboard button.key {
+  font: inherit;
+  color: inherit;
+  border: 0;
+  width: 100%;
+  cursor: pointer;
+}
+
+.keyboard button.key span {
+  width: 100%;
+}
+
+.key img[src*="express"] {
+  border-radius: 5px;
+}
+
+.key:focus-visible {
+  outline: 3px solid var(--terracotta);
+  outline-offset: 2px;
+}
+
+.readout {
+  display: flex;
+  gap: 14px;
+  align-items: baseline;
+  background: #e4eee8;
+  color: var(--navy-soft);
+  box-shadow: none;
+  border-radius: 9px;
+  padding: 14px 20px;
+  min-height: 58px;
+  font-size: clamp(16px, 1.25vw, 20px);
+  margin-bottom: 6px;
+}
+
+.readout b {
+  font-weight: 600;
+  white-space: nowrap;
+  color: var(--navy);
+}
+
+.key img[src*="next"] {
+  filter: none;
+}
+
+.skills {
+  padding: 0 var(--gutter) var(--section-gap);
+  scroll-margin-top: 92px;
+}
+
+.keyboard .key-group {
+  flex: 0 0 12.5%;
+  display: flex;
+  align-items: center;
+  font-weight: 600;
+  font-size: 15px;
+  line-height: 1.15;
+}
+
+.keyboard .key span {
+  flex-direction: row;
+  gap: 3px;
+  border-radius: 9px;
+  font-size: 14.5px;
+  font-weight: 500;
+  color: var(--navy) !important;
+  background: #fff;
+  box-shadow: inset 0 0 0 1px #cfdcd5;
+  padding: 0 6px;
+  white-space: nowrap;
+}
+
+.keyboard .key img {
+  width: 22px;
+  height: 22px;
+}
+
+.keyboard .key:hover span,
+.keyboard .key.pressed span {
+  transform: translateY(2px);
+}
+
+.keyboard .key.selected span {
+  background: #fff4ee;
+  box-shadow: inset 0 0 0 2px var(--terracotta);
+}
+
+@media (min-width: 821px) {
+  .keyboard {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  }
+
+  .readout {
+    grid-column: 1/-1;
+  }
+
+  .keyboard .keys-6 {
+    grid-column: 1/-1;
+    grid-template-columns: var(--label-width) repeat(6, minmax(0, 1fr));
+  }
+
+  .keyboard .keys-7 {
+    grid-column: 1/-1;
+  }
+
+  .keyboard .keys-4,
+  .keyboard .keys-5 {
+    display: flex;
+  }
+
+  .keyboard .keys-4 .key-group,
+  .keyboard .keys-5 .key-group {
+    flex: 0 0 var(--label-width);
+  }
+
+  .keyboard .keys-4 > li:not(.key-group),
+  .keyboard .keys-5 > li:not(.key-group) {
+    flex: 1 1 auto;
+  }
+
+  .keyboard .keys-right {
+    position: relative;
+  }
+
+  .keyboard .keys-right::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 4px;
+    bottom: -10px;
+    width: 2px;
+    background: #dbe6e0;
+  }
+
+  .keyboard .keys-5.keys-right::before {
+    top: 0;
+    bottom: 7px;
+  }
+}
+
+@media (min-width: 1501px) {
+  .keyboard ul {
+    gap: 10px;
+    --label-width: 104px;
+  }
+
+  .keyboard .key-group {
+    font-size: 16px;
+  }
+
+  .keyboard .key span {
+    gap: 9px;
+    font-size: clamp(14px, 1.05vw, 17px);
+  }
+
+  .keyboard .keys-4:not(.keys-right) {
+    padding-right: 22px;
+  }
+
+  .keyboard .keys-right {
+    padding-left: 22px;
+  }
+}
+
+@media (max-width: 1240px) {
+  .keyboard .key span {
+    flex-direction: column;
+    line-height: 1.05;
+    text-align: center;
+  }
+}
+
+@media (max-width: 820px) {
+  .keyboard {
+    gap: 10px;
+  }
+
+  .keyboard .key {
+    height: 62px;
+  }
+
+  .keyboard ul {
+    flex-wrap: wrap;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+
+  .keyboard ul > li:not(.key-group) {
+    grid-column: span 4;
+  }
+
+  .readout {
+    gap: 2px;
+    flex-direction: column;
+    padding: 12px 16px;
+    min-height: 92px;
+    position: sticky;
+    top: 66px;
+    z-index: 2;
+  }
+
+  .keyboard .key-group {
+    flex: 0 0 100%;
+    margin-top: 10px;
+    grid-column: 1/-1;
+    font-size: 16px;
+  }
+
+  .keyboard .key span {
+    font-size: 12.5px;
+  }
+
+  .keyboard .keys-5 > li:nth-child(n + 5) {
+    grid-column: span 6;
+  }
+}
+
+@media (max-width: 599px) {
+  .keyboard .keys-4 > li:not(.key-group),
+  .keyboard .keys-7 > li:nth-child(n + 5) {
+    grid-column: span 6;
+  }
+}
+
+@media (min-width: 821px) and (max-width: 1240px) {
+  .keyboard .key {
+    height: 66px;
+  }
+
+  .keyboard ul {
+    gap: 7px;
+    --label-width: 82px;
+  }
+
+  .keyboard .key span {
+    font-size: 12px;
+    padding-right: 4px;
+    padding-left: 4px;
+  }
+
+  .keyboard .keys-4:not(.keys-right) {
+    padding-right: 12px;
+  }
+
+  .keyboard .keys-right {
+    padding-left: 12px;
+  }
+}
+
+@media (min-width: 1241px) and (max-width: 1500px) {
+  .keyboard ul {
+    --label-width: 98px;
+  }
+
+  .keyboard .key span {
+    gap: 7px;
+    padding-right: 5px;
+    padding-left: 5px;
+  }
+
+  .keyboard .key img {
+    width: 20px;
+    height: 20px;
+  }
+
+  .keyboard .keys-4:not(.keys-right) {
+    padding-right: 16px;
+  }
+
+  .keyboard .keys-right {
+    padding-left: 16px;
+  }
+}
+
+@media (min-width: 600px) and (max-width: 820px) {
+  .keyboard .keys-4 > li:not(.key-group),
+  .keyboard .keys-7 > li:nth-child(-n + 5):not(.key-group) {
+    grid-column: span 3;
+  }
+}
+
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .keyboard.in-view .key span {
+    animation: none;
+  }
+}

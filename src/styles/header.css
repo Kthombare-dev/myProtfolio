@@ -1,0 +1,226 @@
+.site-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px var(--gutter);
+  font-weight: 600;
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 50;
+  transition:
+    padding 0.3s,
+    background 0.3s,
+    box-shadow 0.3s;
+}
+
+.site-header .handwritten {
+  font-size: 38px;
+  line-height: 1;
+}
+
+.site-nav {
+  display: flex;
+  gap: 34px;
+}
+
+.site-nav a:hover {
+  border-color: var(--terracotta);
+  background-size: 100% 3px;
+}
+
+.site-header.scrolled {
+  padding-top: 11px;
+  padding-bottom: 11px;
+  box-shadow:
+    0 1px 0 #14233f1a,
+    0 12px 24px -18px #14233f66;
+  background: #fffefb;
+}
+
+.site-nav a {
+  border: 0;
+  background: linear-gradient(var(--terracotta), var(--terracotta)) 0 100%/0 3px no-repeat;
+  padding-bottom: 4px;
+  transition: background-size 0.35s;
+}
+
+.site-nav a[aria-current] {
+  background-size: 100% 3px;
+}
+
+.scroll-progress {
+  position: fixed;
+  z-index: 51;
+  inset: 0 0 auto;
+  height: 3px;
+  background: var(--terracotta);
+  transform-origin: 0 0;
+  transform: scaleX(var(--progress, 0));
+}
+
+.menu-button,
+.menu-backdrop {
+  display: none;
+}
+
+.skip-link {
+  position: fixed;
+  left: 16px;
+  top: -80px;
+  z-index: 60;
+  background: var(--navy);
+  color: #fff;
+  font-weight: 600;
+  padding: 12px 20px;
+  border-radius: 8px;
+}
+
+.skip-link:focus-visible {
+  top: 10px;
+}
+
+@media (max-width: 820px) {
+  .site-header {
+    padding-top: 8px;
+    padding-bottom: 8px;
+  }
+
+  .site-header .handwritten {
+    font-size: clamp(25px, 7.6vw, 30px);
+    white-space: nowrap;
+  }
+
+  .site-nav {
+    gap: 18px;
+    font-size: 17px;
+    flex-wrap: wrap;
+  }
+
+  .site-header.scrolled {
+    padding-top: 8px;
+    padding-bottom: 8px;
+  }
+
+  .menu-button:focus-visible {
+    outline: 3px solid var(--terracotta);
+    outline-offset: 1px;
+  }
+
+  .menu-button i {
+    position: relative;
+    width: 24px;
+    height: 14px;
+  }
+
+  .menu-button i::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 2.5px;
+    border-radius: 2px;
+    background: currentColor;
+    top: 0;
+    box-shadow: 0 5.75px 0 currentColor;
+    transition:
+      transform 0.25s,
+      box-shadow 0.15s;
+  }
+
+  .menu-button i::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 2.5px;
+    border-radius: 2px;
+    background: currentColor;
+    transition: transform 0.25s;
+    bottom: 0;
+  }
+}
+
+@media (max-width: 820px) and (scripting: enabled) {
+  .menu-button {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    height: 44px;
+    margin-right: -10px;
+    padding: 0 10px;
+    border: 0;
+    border-radius: 8px;
+    background: none;
+    color: var(--navy);
+    font:
+      600 17px var(--font-sans),
+      sans-serif;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .site-nav {
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 12px;
+    right: 12px;
+    flex-direction: column;
+    gap: 0;
+    padding: 14px 24px 16px;
+    max-height: calc(100svh - 84px);
+    overflow: auto;
+    font-size: 24px;
+    background: var(--grain), var(--paper);
+    box-shadow:
+      0 1px 3px #14233f33,
+      0 34px 50px -20px #14233f80;
+    transform-origin: 100% 0;
+    visibility: hidden;
+    opacity: 0;
+    transform: translateY(-14px) rotate(-1.5deg);
+    transition:
+      transform 0.28s cubic-bezier(0.2, 0.9, 0.3, 1.15),
+      opacity 0.18s,
+      visibility 0s 0.28s;
+  }
+
+  .site-header.menu-open .site-nav {
+    visibility: visible;
+    opacity: 1;
+    transform: rotate(-0.4deg);
+    transition:
+      transform 0.28s cubic-bezier(0.2, 0.9, 0.3, 1.15),
+      opacity 0.18s;
+  }
+
+  .site-nav a {
+    padding: 13px 0;
+    border-bottom: 1px solid var(--line);
+    background: none;
+    line-height: 1.25;
+  }
+
+  .site-nav a:last-child {
+    border: 0;
+  }
+
+  .site-nav a[aria-current] {
+    color: var(--terracotta);
+  }
+
+  .site-header.menu-open ~ .menu-backdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 49;
+    background: #14233f4d;
+    touch-action: none;
+  }
+}
+
+/* The solid background on scroll needs JavaScript; without it, leave the header at the top. */
+@media (scripting: none) {
+  .site-header {
+    position: absolute;
+  }
+}

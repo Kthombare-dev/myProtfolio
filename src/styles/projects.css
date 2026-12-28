@@ -1,0 +1,399 @@
+.photo > svg.pen {
+  position: absolute;
+  inset: 0 0 auto;
+  width: 100%;
+}
+
+.photo-note {
+  font-family: var(--font-hand), cursive;
+  font-weight: 400;
+  font-style: normal;
+  letter-spacing: 0;
+  position: absolute;
+  color: var(--terracotta);
+  line-height: 0.9;
+  width: 3.4em;
+  left: 87%;
+  top: 42%;
+  font-size: clamp(24px, 2.1vw, 36px);
+}
+
+
+
+.projects {
+  position: relative;
+  padding: var(--section-gap) 0 calc(var(--section-gap) - 6vh);
+  scroll-margin-top: 64px;
+}
+
+.projects > h2 {
+  padding: 0 var(--gutter);
+  margin-bottom: clamp(24px, 2.6vw, 40px);
+}
+
+.project {
+  position: sticky;
+  margin: 0 2.6vw 9vh;
+  padding: clamp(28px, 3vw, 54px) clamp(20px, 4vw, 70px);
+  display: grid;
+  align-items: center;
+  background: var(--grain), var(--paper);
+  transform: rotate(var(--rotation, 0deg));
+  grid-template-columns: 31fr 69fr;
+  top: calc(1.5vh + 58px);
+  min-height: 82vh;
+  gap: clamp(28px, 3.4vw, 58px);
+  box-shadow:
+    0 1px 2px #14233f1f,
+    0 -12px 34px -24px #14233f45,
+    var(--shadow-lift);
+}
+
+.project.flip {
+  --rotation: 0.5deg;
+  grid-template-columns: 69fr 31fr;
+}
+
+.project.flip .project-text {
+  order: 2;
+}
+
+.project:nth-of-type(odd) {
+  --rotation: -0.4deg;
+}
+
+.project h3 {
+  font-size: clamp(38px, 3.9vw, 70px);
+  margin-bottom: 8px;
+}
+
+.project p {
+  color: var(--navy-soft);
+  max-width: 22em;
+  margin: 14px 0;
+  font-size: 18px;
+  text-wrap: pretty;
+}
+
+.sketch {
+  display: block;
+  stroke: var(--navy);
+  stroke-width: 2;
+}
+
+.sketch text {
+  font:
+    27px var(--font-hand),
+    cursive;
+  fill: var(--navy);
+  stroke: none;
+  text-anchor: middle;
+}
+
+.sketch .sketch-note {
+  font-size: 23px;
+  fill: var(--terracotta);
+}
+
+.project-shot {
+  perspective: 1500px;
+}
+
+.photo {
+  position: relative;
+  background: #fff;
+  padding: 14px;
+  transform: rotateX(calc(var(--tilt, 0) * 14deg)) rotate(calc(1deg + var(--tilt, 0) * 5deg));
+  transition: box-shadow 0.3s;
+  box-shadow: var(--shadow-lift);
+}
+
+.flip .photo {
+  transform: rotateX(calc(var(--tilt, 0) * 14deg)) rotate(calc(-1.2deg - var(--tilt, 0) * 5deg));
+}
+
+.photo > img {
+  display: block;
+  width: 100%;
+  filter: saturate(0.78);
+  transition: filter 0.3s;
+  height: auto;
+}
+
+.tape-left {
+  left: -40px;
+  top: 0;
+  transform: rotate(-38deg);
+}
+
+.tape-right {
+  right: -40px;
+  top: 2px;
+  transform: rotate(36deg);
+  --delay: 0.55s;
+}
+
+/* Hidden until the card is seen, so nothing animates off screen while the page loads. */
+.project:not(.in-view) .sketch-packet {
+  display: none;
+}
+
+.sketch .sketch-packet {
+  fill: var(--terracotta);
+  stroke: #fff;
+  stroke-width: 1.5;
+  opacity: 0;
+  transition: opacity 0.4s 1.5s;
+}
+
+.in-view .sketch .sketch-packet {
+  opacity: 1;
+}
+
+.photo:hover {
+  box-shadow: var(--shadow-lift);
+}
+
+.photo:hover > img {
+  filter: none;
+}
+
+.project-context {
+  color: var(--navy-soft);
+  display: block;
+  font-size: 16px;
+  line-height: 1.35;
+}
+
+.project-links {
+  display: flex;
+  gap: 26px;
+  flex-wrap: wrap;
+}
+
+.project .sketch:not(.plan .sketch) {
+  width: min(100%, 280px);
+  margin-bottom: 14px;
+}
+
+.project .hard-part {
+  color: var(--navy);
+  margin: 0 0 16px;
+  padding-left: 14px;
+  border-left: 3px solid var(--terracotta);
+  font-size: 17px;
+  line-height: 1.4;
+  text-wrap: pretty;
+}
+
+.hard-part b {
+  display: block;
+  font:
+    400 26px/1 var(--font-hand),
+    cursive;
+  color: var(--terracotta);
+  margin-bottom: 2px;
+}
+
+.project .contribution {
+  color: var(--navy);
+  margin: 0 0 16px;
+  font-size: 17px;
+  line-height: 1.45;
+}
+
+.contribution b {
+  font-weight: 600;
+}
+
+.contribution b::after {
+  content: ":";
+}
+
+.project .tech-stack {
+  font:
+    500 13.5px/1.55 var(--font-mono),
+    ui-monospace,
+    Consolas,
+    monospace;
+  margin: 0 0 16px;
+  color: var(--navy-soft);
+}
+
+@media (min-width: 821px) {
+  .project.flip {
+    gap: clamp(28px, 3.4vw, 58px);
+  }
+
+  .project:not(:last-of-type) {
+    margin-bottom: 34vh;
+  }
+}
+
+@media (max-width: 820px) {
+  .project {
+    position: relative;
+    margin-right: 12px;
+    margin-bottom: 26px;
+    margin-left: 12px;
+    align-items: start;
+    grid-template-columns: 1fr;
+    top: 0;
+    min-height: 0;
+    gap: 22px;
+    align-content: start;
+    grid-template-rows: auto 1fr;
+  }
+
+  .project.flip {
+    position: relative;
+    grid-template-columns: 1fr;
+    margin: 0 12px 26px;
+    top: 0;
+    min-height: 0;
+  }
+
+  .project.flip .project-text {
+    order: 0;
+  }
+
+  .project h3 {
+    font-size: 34px;
+    margin-bottom: 4px;
+  }
+
+  .project p {
+    max-width: 34em;
+    margin-top: 10px;
+    margin-bottom: 12px;
+    font-size: 17px;
+    line-height: 1.45;
+  }
+
+  .photo .photo-note,
+  .photo .pen path + path {
+    display: none;
+  }
+
+  .project .project-shot {
+    order: -1;
+  }
+
+  .project .photo {
+    padding: 6px;
+  }
+
+  .project .tape-left {
+    left: -16px;
+  }
+
+  .project .tape-right {
+    right: -16px;
+  }
+
+  .project .sketch:not(.plan .sketch) {
+    width: min(100%, 270px);
+  }
+
+  .project-links a {
+    padding: 6px 0;
+  }
+
+  .project .project-text {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+  }
+
+  .project .hard-part {
+    margin-bottom: 12px;
+    font-size: 16px;
+  }
+
+  .hard-part b {
+    font-size: 23px;
+  }
+
+  .project .contribution {
+    margin-bottom: 12px;
+    font-size: 16px;
+  }
+
+  .project .tech-stack {
+    margin-bottom: 10px;
+    font-size: 12.5px;
+  }
+}
+
+@media (max-width: 599px) {
+  .project {
+    padding: 22px 20px 24px;
+  }
+}
+
+@media (min-width: 821px) and (max-width: 1365px) {
+  .project {
+    padding-top: 20px;
+    padding-bottom: 20px;
+    grid-template-columns: 39fr 61fr;
+  }
+
+  .project.flip {
+    grid-template-columns: 61fr 39fr;
+  }
+
+  .project .sketch:not(.plan .sketch) {
+    width: min(100%, 220px);
+  }
+}
+
+@media (min-width: 600px) and (max-width: 820px) {
+  .project {
+    padding: 34px 40px;
+  }
+
+  .project .project-shot {
+    max-width: 560px;
+  }
+}
+
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .photo .tape {
+    opacity: 0;
+    scale: 1.5;
+  }
+
+  .in-view .photo .tape {
+    opacity: 1;
+    scale: 1;
+    transition:
+      opacity 0.25s var(--delay, 0.35s),
+      scale 0.35s var(--delay, 0.35s) cubic-bezier(0.3, 1.6, 0.6, 1);
+  }
+}
+
+@media (min-width: 821px) and (scripting: enabled) {
+  .project {
+    top: min(calc(1.5vh + 58px), calc(100svh - var(--card-height, 0px) - 12px));
+    min-height: max(82vh, var(--stack-height, 0px));
+  }
+}
+
+@media (max-width: 820px) and (min-height: 480px) and (scripting: enabled) {
+  .project {
+    position: sticky;
+    top: min(calc(64px + var(--index) * 9px), calc(100svh - var(--stack-height, 100svh) - 14px));
+    min-height: var(--stack-height, 0);
+    margin-bottom: 22px;
+  }
+
+  .project:not(:last-of-type) {
+    margin-bottom: 26svh;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sketch-packet {
+    display: none;
+  }
+}
