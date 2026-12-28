@@ -34,12 +34,11 @@ export const jobs: Job[] = [
   },
   {
     company: "Emilio Beaufort",
-    role: "Full Stack Developer and Team Lead",
+    role: "Full Stack Developer",
     type: "Internship",
     start: "2025-06",
     end: "2025-10",
     points: [
-      "Led a team of **10 interns and junior developers**, managing sprint planning, code reviews, and mentoring.",
       "Developed product modules and implemented CI/CD workflows.",
     ],
     certificate: "https://drive.google.com/file/d/1rI3_XDwM8XyUrGdSEyt5j6clWcM0fh-W/view",

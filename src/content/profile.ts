@@ -9,7 +9,7 @@ export const profile = {
   milestones: [
     "Built backend systems for 8 client products",
     "Led development of an AI-powered SaaS",
-    "Led a team of 10",
+    "Shipped 10+ projects",
   ],
   employer: "Virtual Practice Solutions",
   portrait: {
