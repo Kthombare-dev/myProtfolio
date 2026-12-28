@@ -2,13 +2,34 @@
   max-width: 11em;
 }
 
-.community canvas {
+.student-dots {
+  --height: clamp(140px, 13.5vw, 220px);
+  position: relative;
+  height: var(--height);
+  margin: 0 0 30px;
+  container-type: inline-size;
+}
+
+.student-dots canvas {
   display: block;
   width: 100%;
-  margin: 10px 0 30px;
+  height: 100%;
   touch-action: pan-y;
-  margin-top: 0;
-  height: clamp(140px, 13.5vw, 220px);
+}
+
+/* The plain number, shown whenever the dots cannot be drawn. */
+.student-dots span {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: min(calc(var(--height) * 1.2), 40cqw);
+  font-weight: 700;
+  line-height: 1;
+}
+
+.student-dots[data-drawn] span {
+  visibility: hidden;
 }
 
 .tickets {
@@ -123,10 +144,8 @@
     align-items: center;
   }
 
-  .community canvas {
-    margin-right: 0;
+  .student-dots {
     margin-bottom: 0;
-    margin-left: 0;
   }
 }
 
@@ -143,9 +162,9 @@
     margin-bottom: 30px;
   }
 
-  .community canvas {
+  .student-dots {
+    --height: 36vw;
     margin-top: 22px;
-    height: 36vw;
   }
 
   .community h3 {

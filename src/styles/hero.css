@@ -519,7 +519,7 @@
  */
 @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
   .hero {
-    --entrance-wait: 1.5s;
+    --entrance-wait: 3s;
   }
 
   .hero-paper {

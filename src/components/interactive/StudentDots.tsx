@@ -5,6 +5,7 @@ import { useEffect, useRef } from "react";
 const COLORS = ["#14233f", "#cc3f1a", "#5f9f7d", "#14233f", "#8dbb9f"];
 /** How far below the screen the drawing starts being prepared. */
 const PREPARE_MARGIN = "600px";
+const LONGEST_FONT_WAIT_MS = 2000;
 const POINTER_RADIUS = 80;
 const FRICTION = 0.82;
 
@@ -59,7 +60,17 @@ function pointsInside(text: string, count: number, width: number, height: number
   return { points, spacing };
 }
 
-/** One dot per student. They gather into the number and scatter from the pointer. */
+/** The dots only need the site's font to match it, so a missing font is not a reason to stop. */
+const waitForFont = (font: string) =>
+  Promise.race([
+    document.fonts.load(`700 100px ${font}`).catch(() => undefined),
+    new Promise((resolve) => setTimeout(resolve, LONGEST_FONT_WAIT_MS)),
+  ]);
+
+/**
+ * One dot per student. They gather into the number and scatter from the pointer.
+ * The number is also plain text, which stays if the browser blocks canvas reading.
+ */
 export function StudentDots({ count }: { count: number }) {
   const ref = useRef<HTMLCanvasElement>(null);
 
@@ -112,6 +123,7 @@ export function StudentDots({ count }: { count: number }) {
         color: COLORS[Math.random() < 0.45 ? 0 : 1 + (index % 4)],
       }));
       draw();
+      canvas.parentElement?.toggleAttribute("data-drawn", dots.length > 0);
     };
 
     const animate = () => {
@@ -168,7 +180,7 @@ export function StudentDots({ count }: { count: number }) {
       async ([entry]) => {
         if (!entry.isIntersecting) return;
         approach.disconnect();
-        await document.fonts.load(`700 100px ${font}`);
+        await waitForFont(font);
         if (isUnmounted) return;
         build();
         addEventListener("resize", rebuildOnWidthChange);
@@ -191,5 +203,10 @@ export function StudentDots({ count }: { count: number }) {
     };
   }, [count]);
 
-  return <canvas ref={ref} role="img" aria-label={String(count)} />;
+  return (
+    <div className="student-dots">
+      <span aria-hidden="true">{count}</span>
+      <canvas ref={ref} role="img" aria-label={String(count)} />
+    </div>
+  );
 }

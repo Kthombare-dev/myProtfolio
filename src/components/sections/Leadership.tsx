@@ -27,9 +27,7 @@ export function Leadership() {
         </div>
         <figure>
           <StudentDots count={leadership.studentsReached} />
-          <figcaption>
-            <noscript>{leadership.studentsReached} </noscript>students reached through the chapter
-          </figcaption>
+          <figcaption>students reached through the chapter</figcaption>
         </figure>
       </div>
       <InView className="tickets">

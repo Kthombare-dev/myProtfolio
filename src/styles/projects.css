@@ -246,11 +246,7 @@
   }
 
   .project.flip {
-    position: relative;
     grid-template-columns: 1fr;
-    margin: 0 12px 26px;
-    top: 0;
-    min-height: 0;
   }
 
   .project.flip .project-text {
@@ -387,8 +383,9 @@
     margin-bottom: 22px;
   }
 
-  .project:not(:last-of-type) {
-    margin-bottom: 26svh;
+  /* Space above, not below: a card's own bottom margin would unstick it early. */
+  .project:not(:first-of-type) {
+    margin-top: 26svh;
   }
 }
 
